@@ -390,6 +390,10 @@ function renderPage() {
   renderWristNote();
   renderGuide();
   $('guest-start').hidden=!view;
+  if ($('import-panel')) {
+    $('import-panel').hidden = !view || new URLSearchParams(location.search).get('copy') !== '1';
+    $('import-result').hidden = true;
+  }
   if (view) {
     const pair = isApexPair(character.gear);
     $('guest-entry').href = pair ? pairLink(character.gear) : './build.html';
@@ -568,8 +572,8 @@ function equipMatchingRfx1() {
   url.searchParams.delete('rfx1');
   history.replaceState(history.state, '', url);
   const previous = character.gear.gloves;
-  if (previous && previous.id !== 'rfx1') {
-    // Preserve the original outfit as a separate draft when replacing another pair.
+  if (lastStored || (previous && previous.id !== 'rfx1')) {
+    // Preserve the saved draft, even for a different colour of the same gloves.
     draftId = crypto.randomUUID();
     lastStored = null;
   }
@@ -1300,10 +1304,24 @@ $('dismiss-share').addEventListener('click',()=>{
   hideShare();
   $('finish').focus({preventScroll:true});
 });
-$('edit-copy').addEventListener('click',()=>{
+function editSharedCopy() {
+  if (!view) return;
+  const importing = $('import-panel')?.hidden === false;
   startDraft(character);
+  if (importing) {
+    // startDraft assigns a fresh ID, even when the name matches an existing draft.
+    updateDraft();
+    if (lastStored) showDrafts(readDrafts());
+    const result = $('import-result');
+    result.hidden = false;
+    result.textContent = lastStored
+      ? 'Копия сохранена в этом браузере. Исходный комплект остался на прежнем сайте.'
+      : 'Не удалось сохранить копию в браузере. Нажми «Скачать сет» под персонажем. Оригинал остался на прежнем сайте.';
+  }
   window.scrollTo(0,0);
-});
+}
+$('edit-copy').addEventListener('click',editSharedCopy);
+$('import-copy')?.addEventListener('click',editSharedCopy);
 $('copy').addEventListener('click',()=>copyShareLink(true));
 $('native-share').addEventListener('click',async()=>{
   try{await navigator.share({title:'Оружейная · '+(character.nick||'Мотоциклист'),url:$('share-url').value});}

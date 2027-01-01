@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#0b2026">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
@@ -17,7 +18,7 @@
 <link rel="stylesheet" href="./rider-stats.css?v=rain-gear">
 <script src="./gear-catalogue.js?v=rain-gear" defer></script>
 <script src="./rider-stats.js?v=rain-gear-2" defer></script>
-<script src="./gear-names.js?v=model-search" defer></script><script src="./builder.js?v=set-files" defer></script>
+<script src="./gear-names.js?v=model-search" defer></script><script src="./builder.js?v=copy-1" defer></script>
   <script src="./gear-layers.js?v=garage-2" defer></script>
 </head>
 <body>
@@ -29,12 +30,18 @@
  </header>
  <noscript>Для сборки и просмотра персонажа включи JavaScript в браузере.</noscript>
  <p id="route-error" class="notice" role="alert" hidden></p>
+ <section id="import-panel" hidden aria-label="Перенос комплекта">
+  <p class="notice">Открыт комплект с прежнего сайта. Его можно сохранить в этом браузере отдельным черновиком.</p>
+  <div class="resume-bar"><button type="button" id="import-copy" class="primary">Сохранить копию</button></div>
+ </section>
+ <p id="import-result" role="status" class="notice" hidden></p>
  <div class="resume-bar edit-only">
   <div class="resume-controls" id="resume-panel" hidden>
    <span id="resume-label"></span><select id="resume-list" aria-label="Сохранённые сборки" hidden></select>
    <button type="button" class="secondary" id="resume">Продолжить сборку</button><button type="button" class="text-button" id="new-rider">Новый персонаж</button>
   </div>
   <button type="button" class="text-button" id="open-set">Открыть из файла</button>
+  <a class="text-button" href="https://rockyversus.github.io/moto/armory/build.html?drafts=1" rel="noreferrer">Черновики со старого сайта</a>
   <input type="file" id="set-file" accept=".json,application/json" hidden>
   <span id="set-file-status" role="status"></span>
  </div>
