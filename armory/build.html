@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b2026">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://motorpg.github.io/armory/build.html">
+<title>Конструктор Оружейной — Мото RPG</title>
+<meta name="description" content="Собери персонажа со своим мотоциклом и экипом и поделись ссылкой.">
+<meta property="og:title" content="Оружейная мотоциклиста · Мото RPG">
+<meta property="og:description" content="Открой персонажа, посмотри мотоцикл и экип.">
+<meta property="og:image" content="https://motorpg.github.io/armory/rider.webp">
+<link rel="stylesheet" href="./builder.css?v=model-thumbnails"><link rel="stylesheet" href="./armory.css?v=five-slots"><link rel="stylesheet" href="./gear-slots.css?v=body-layout"><link rel="stylesheet" href="./rider-sheet.css?v=set-files">
+<link rel="stylesheet" href="./rider-stats.css?v=rain-gear">
+<script src="./gear-catalogue.js?v=rain-gear" defer></script>
+<script src="./rider-stats.js?v=rain-gear-2" defer></script>
+<script src="./gear-names.js?v=model-search" defer></script><script src="./builder.js?v=set-files" defer></script>
+  <script src="./gear-layers.js?v=garage-2" defer></script>
+</head>
+<body>
+<main class="sheet">
+ <header class="rider-header">
+ <nav class="mast"><a class="brand" href="/"><span aria-hidden="true">←</span> Мото RPG <span class="pipe">|</span> R&amp;D</a><a class="owner-link" href="./">Гараж rocky_versus</a></nav>
+ <h1 id="title">Оружейная</h1>
+ <div class="identity"><label class="edit-only nick-label"><span class="sr-only">Имя персонажа</span><input id="nick" maxlength="40" autocomplete="nickname" placeholder="Имя персонажа"><span aria-hidden="true" class="pencil">✎</span></label><p class="handle" id="rider-name"></p><button id="guide-open" class="text-button edit-only" type="button" aria-controls="guide-panel" hidden>Как собрать?</button></div>
+ </header>
+ <noscript>Для сборки и просмотра персонажа включи JavaScript в браузере.</noscript>
+ <p id="route-error" class="notice" role="alert" hidden></p>
+ <div class="resume-bar edit-only">
+  <div class="resume-controls" id="resume-panel" hidden>
+   <span id="resume-label"></span><select id="resume-list" aria-label="Сохранённые сборки" hidden></select>
+   <button type="button" class="secondary" id="resume">Продолжить сборку</button><button type="button" class="text-button" id="new-rider">Новый персонаж</button>
+  </div>
+  <button type="button" class="text-button" id="open-set">Открыть из файла</button>
+  <input type="file" id="set-file" accept=".json,application/json" hidden>
+  <span id="set-file-status" role="status"></span>
+ </div>
+ <section class="equipment character-window" aria-labelledby="gear-title">
+ <div class="section-head"><h2 class="section-title" id="gear-title">Экипировка</h2><span class="gear-count" id="gear-count" aria-label="Заполнено ячеек"></span></div>
+ <fieldset class="avatar-choice edit-only" id="avatar-choice">
+  <legend>Образ персонажа</legend>
+  <label><input type="radio" name="avatar" value="man">Мужской</label>
+  <label><input type="radio" name="avatar" value="woman">Женский</label>
+  <label id="classic-choice" hidden><input type="radio" name="avatar" value="classic">Классический</label>
+ </fieldset>
+ <div class="character-layout">
+  <section class="build-guide edit-only" id="guide-panel" aria-labelledby="guide-title" hidden>
+   <div class="guide-bar"><span id="guide-count"></span><button type="button" class="text-button" id="guide-hide" aria-label="Скрыть подсказки">Скрыть</button></div>
+   <h2 id="guide-title" tabindex="-1"></h2>
+   <p id="guide-copy"></p>
+   <div class="guide-actions"><button type="button" class="secondary" id="guide-action"></button><button type="button" class="text-button" id="guide-next">Дальше</button></div>
+  </section>
+      <figure class="character-sheet">
+       <div class="inventory-stage equipment-stage">
+ <svg class="scene" viewBox="0 0 622 752" role="img" aria-label="Персонаж в выбранном экипе">
+ <defs><clipPath id="shape-person"><path d="M175 8 Q198 1 218 15 Q239 29 235 58 L229 79 215 100 210 106 211 115 Q234 121 243 135 L254 164 262 213 267 232 274 247 280 272 288 301 293 311 299 337 304 356 302 380 291 393 276 396 263 390 262 380 264 359 259 352 259 376 254 418 263 443 260 469 248 517 240 551 246 568 239 583 247 603 244 618 247 641 254 657 272 670 297 679 305 685 306 698 Q293 710 255 707 L187 704 183 700 184 683 190 646 188 624 181 600 182 561 180 539 184 518 190 487 190 467 189 453 185 438 181 416 173 434 165 466 161 490 152 525 147 550 143 574 137 588 126 605 120 631 116 661 115 681 118 703 116 721 109 728 Q74 735 57 726 L55 715 61 682 61 664 67 642 67 620 63 609 69 598 68 579 74 555 77 534 81 507 89 484 96 458 99 444 106 433 104 425 109 405 112 391 112 380 104 368 94 350 90 337 91 322 86 311 84 296 76 285 74 266 66 257 60 243 59 233 65 218 68 204 76 187 79 169 82 152 87 133 94 119 108 111 132 104 146 100 152 89 149 81 145 69 144 49 146 34 154 20 Z"/></clipPath>
+<clipPath id="shape-helmet"><path d="M146 48 Q148 20 171 11 Q202 -1 221 18 L232 34 235 53 230 78 215 99 209 105 187 99 167 90 148 79 Z"/></clipPath>
+<clipPath id="shape-jacket"><path d="M152 91 L174 99 204 108 212 113 227 123 242 136 251 154 262 219 268 239 277 257 286 301 267 313 260 304 251 277 251 292 238 287 217 280 165 281 128 286 121 272 119 288 87 298 75 282 72 264 65 252 60 237 65 217 72 196 82 163 85 143 93 126 106 114 140 104 Z"/></clipPath>
+<clipPath id="shape-pants"><path d="M124 286 Q178 276 239 287 L251 292 257 329 258 370 255 417 263 445 259 474 241 555 246 572 240 586 244 609 Q215 620 187 612 L182 591 181 555 191 482 188 452 181 416 169 444 159 502 146 556 136 586 122 606 Q96 614 67 605 L72 583 73 557 82 510 98 448 107 431 107 412 115 380 124 369 137 365 134 342 121 307 Z"/></clipPath>
+<clipPath id="shape-boots"><path d="M73 608 Q95 611 120 607 L115 679 118 706 114 722 Q85 732 58 724 L57 718 62 682 62 661 68 640 Z M187 614 Q211 618 240 608 L244 644 254 659 269 670 298 679 305 688 303 699 Q283 710 254 705 L186 702 185 691 190 652 Z"/></clipPath>
+<clipPath id="shape-visor"><path d="M151 37 Q170 24 194 32 L229 39 229 59 224 72 214 85 196 78 174 71 156 61 Z"/></clipPath>
+<clipPath id="glove-panels" transform="translate(74 277) scale(.333333)">
+                <!-- Both hands share the portrait's coordinate system. Separating the panels keeps the seams visible. -->
+                  <path d="M36 49 Q42 30 71 22 L80 26 67 43 Q52 55 52 74 L47 85 41 77 Z M91 22 L106 19 125 28 138 59 130 72 117 64 111 41 Z"/>
+                  <path d="M62 126 Q78 109 109 103 L132 101 Q151 106 154 122 L151 152 Q135 166 101 173 L68 183 Q55 170 58 152 Z M71 188 Q107 173 148 164 L159 168 160 185 Q124 193 83 212 L70 210 Z"/>
+                  <path d="M76 208 L87 202 96 211 105 242 101 250 92 244 Z M98 200 L110 194 121 204 135 252 132 269 121 259 110 231 Z M121 190 L136 184 148 197 161 241 157 252 145 241 136 212 Z M147 181 L158 176 171 194 181 226 178 240 169 234 160 211 Z M161 126 Q179 137 187 157 L204 179 204 192 192 190 179 171 171 157 Z"/>
+                  <path d="M564 112 Q574 98 593 92 L606 91 610 100 601 126 580 141 573 140 Z M619 92 L637 95 647 104 656 134 648 140 638 133 Z"/>
+                  <path d="M597 176 Q615 161 636 169 L645 183 641 202 632 216 625 238 614 247 601 243 598 230 604 212 594 203 Z M601 249 L614 247 617 259 611 282 600 287 594 277 Z M650 176 Q667 181 676 211 L673 226 664 225 655 207 Z M662 241 L674 234 681 249 679 265 671 269 665 261 Z M655 278 L668 270 670 279 659 303 640 316 636 310 Z"/>
+              </clipPath><filter id="tint-helmet" filterUnits="userSpaceOnUse" x="-4" y="-4" width="396" height="1032" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.2"/><feComponentTransfer><feFuncR type="table" tableValues="0 .4 .6 .75 1"/><feFuncG type="table" tableValues="0 .4 .6 .75 1"/><feFuncB type="table" tableValues="0 .4 .6 .75 1"/></feComponentTransfer></filter><filter id="tint-jacket" filterUnits="userSpaceOnUse" x="-4" y="-4" width="396" height="1032" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.2"/><feComponentTransfer><feFuncR type="table" tableValues="0 .4 .6 .75 1"/><feFuncG type="table" tableValues="0 .4 .6 .75 1"/><feFuncB type="table" tableValues="0 .4 .6 .75 1"/></feComponentTransfer></filter><filter id="tint-gloves" filterUnits="userSpaceOnUse" x="-4" y="-4" width="396" height="1032" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.2"/><feComponentTransfer><feFuncR type="table" tableValues="0 .4 .6 .75 1"/><feFuncG type="table" tableValues="0 .4 .6 .75 1"/><feFuncB type="table" tableValues="0 .4 .6 .75 1"/></feComponentTransfer></filter><filter id="tint-boots" filterUnits="userSpaceOnUse" x="-4" y="-4" width="396" height="1032" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.2"/><feComponentTransfer><feFuncR type="table" tableValues="0 .4 .6 .75 1"/><feFuncG type="table" tableValues="0 .4 .6 .75 1"/><feFuncB type="table" tableValues="0 .4 .6 .75 1"/></feComponentTransfer></filter>
+ <filter id="tint-pants" filterUnits="userSpaceOnUse" x="-4" y="-4" width="396" height="1032" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0.2"/><feComponentTransfer><feFuncR type="table" tableValues="0 .4 .6 .75 1"/><feFuncG type="table" tableValues="0 .4 .6 .75 1"/><feFuncB type="table" tableValues="0 .4 .6 .75 1"/></feComponentTransfer></filter>
+ <!-- Each column of the atlas is one independently equipped body part.
+      The top row is the starter outfit, the bottom row is riding gear. -->
+ <image id="starter-texture" width="2304" height="2048" preserveAspectRatio="none"/>
+ <clipPath id="triumph-panels">
+  <path d="M237 132 Q243 112 255 97 Q269 80 289 77 Q316 74 338 81 L374 92 Q384 98 390 106 L377 114 Q349 116 327 128 Q299 125 283 119 Q266 119 240 139 Z M63 104 L78 99 Q98 99 118 107 L141 149 Q121 140 107 134 Q82 122 63 107 Z M293 181 Q313 168 334 156 Q350 151 368 155 L399 165 373 174 351 176 329 193 Q312 195 293 187 Z M427 69 Q449 70 476 85 Q489 94 500 110 L495 116 479 111 449 98 436 92 Z M447 199 Q465 191 484 194 Q509 194 530 211 Q505 207 485 214 L477 225 475 257 466 255 465 221 450 211 Z"/>
+ </clipPath>
+ <filter id="triumph-paint" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer>
+  <feFuncR id="panel-r" type="linear"/><feFuncG id="panel-g" type="linear"/><feFuncB id="panel-b" type="linear"/>
+ </feComponentTransfer></filter>
+ <svg id="triumph-art" x="0" y="211" width="622" height="483" viewBox="0 0 565 400">
+  <image id="triumph-base" href="./starter-triumph.webp" width="565" height="400"/>
+  <use id="triumph-overlay" href="#triumph-base" clip-path="url(#triumph-panels)" filter="url(#triumph-paint)" visibility="hidden"/>
+ </svg>
+ <clipPath id="boot-shaft"><rect width="384" height="855"/></clipPath>
+ <clipPath id="sleeve-ends"><path d="M0 431h98v58H0z M285 431h99v58h-99z"/></clipPath>
+ <g id="starter-doll">
+  <g id="starter-helmet-paint"><svg id="starter-helmet" width="384" height="1024" viewBox="0 0 384 1024" overflow="hidden"><use href="#starter-texture"/></svg></g>
+  <g id="starter-pants-paint"><svg id="starter-pants" width="384" height="1024" viewBox="1536 0 384 1024" overflow="hidden"><use href="#starter-texture"/></svg></g>
+  <g id="starter-jacket-paint"><svg id="starter-jacket" width="384" height="1024" viewBox="384 0 384 1024" overflow="hidden"><use href="#starter-texture"/></svg></g>
+  <g id="starter-boots-paint"><svg id="starter-boots" width="384" height="1024" viewBox="1152 0 384 1024" overflow="hidden"><use href="#starter-texture"/></svg></g>
+  <g id="starter-gloves-paint"><svg id="starter-gloves" width="384" height="1024" viewBox="768 0 384 1024" overflow="hidden"><use href="#starter-texture"/></svg></g>
+  <g id="starter-cuff-paint"><svg id="starter-cuff" width="384" height="1024" viewBox="1920 0 384 1024" overflow="hidden"><use href="#starter-texture"/></svg></g>
+  <g id="sleeves-down" visibility="hidden" transform="translate(0 -128) scale(1 1.30)"><g clip-path="url(#sleeve-ends)"><use href="#starter-jacket-paint"/></g></g>
+ </g>
+ <clipPath id="classic-sleeve-ends"><path d="m72 266 47-7 3 31-36 10z m184 8 25-8 9 35-24 10z"/></clipPath>
+ <clipPath id="cuff-length"><path id="cuff-mask"/></clipPath>
+ <filter id="bike-paint" color-interpolation-filters="sRGB"><feColorMatrix id="bike-matrix" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+ </defs>
+ <image href="./paddock.webp" width="622" height="752" preserveAspectRatio="none" aria-hidden="true"/>
+ <g id="road-scene"><ellipse cx="295" cy="701" rx="283" ry="15" fill="#07191c"/>
+ <g transform="translate(-152 248) scale(1.09)"><image id="bike-art" href="./bike-road.webp" x="160" y="125" width="533" height="307" filter="url(#bike-paint)"/></g></g>
+ <image id="triumph-scene" href="./rider.webp" width="622" height="752" visibility="hidden"/>
+ <use id="starter-triumph" href="#triumph-art" visibility="hidden"/>
+ <use id="starter-stage" href="#starter-doll"/>
+ <g id="rider-position" visibility="hidden"><g id="mannequin" clip-path="url(#shape-person)">
+ <image id="base-art" href="./rider.webp" width="622" height="752"/>
+ <g clip-path="url(#shape-helmet)"><use href="#base-art" filter="url(#tint-helmet)"/></g><g clip-path="url(#shape-jacket)"><use href="#base-art" filter="url(#tint-jacket)"/></g><g clip-path="url(#shape-pants)"><use href="#base-art" filter="url(#tint-pants)"/></g><g clip-path="url(#glove-panels)"><use href="#base-art" filter="url(#tint-gloves)" clip-path="url(#cuff-length)"/></g><g clip-path="url(#shape-boots)"><use href="#base-art" filter="url(#tint-boots)"/></g><g clip-path="url(#shape-visor)"><use href="#base-art"/></g>
+ <g id="classic-sleeves-down" visibility="hidden" transform="translate(3 18)"><use href="#base-art" clip-path="url(#classic-sleeve-ends)"/></g>
+ </g></g></svg><div id="slots" class="slots"></div></div>
+ <figcaption><button type="button" class="mount edit-only" id="choose-bike"><span id="bike-choice">Выбрать мотоцикл</span><small id="bike-action"></small></button><span id="bike-name" class="mount-name"></span></figcaption><p class="starter-caption" id="starter-caption" hidden></p><div class="join" id="guest-start" hidden><a id="guest-entry" class="join-link" href="./build.html">Хочу свою Оружейную</a></div><button class="text-button edit-only" id="wrist-near" aria-haspopup="dialog" type="button" hidden>Как перчатки сидят с курткой?</button>
+ <div class="finish set-actions">
+  <button type="button" class="primary edit-only" id="finish" aria-controls="share-panel">Поделиться персонажем <span aria-hidden="true">›</span></button>
+  <button type="button" class="text-button" id="download-set" title="Сохранить надетый комплект в файл">Скачать сет</button>
+ </div>
+ <p class="draft-note" id="draft-note" role="status"></p></figure>
+      <aside class="satchel" aria-label="Экипировка и аксессуары">
+       <div id="stats-home">
+         <section class="rider-stats" id="rider-stats" aria-labelledby="stats-title">
+           <h2 id="stats-title">Характеристики райдера</h2>
+           <div class="stats-body" aria-live="polite"></div>
+         </section>
+       </div>
+       <section class="inventory-list" aria-labelledby="rack-title"><h2 id="rack-title">Надето</h2><div id="item-rack"></div></section>
+        <div class="gear-inspector">
+         <dialog id="gear-dialog" aria-labelledby="dialog-title"><form id="gear-form">
+           <div class="dialog-heading"><h2 id="dialog-title" tabindex="-1"></h2><button type="button" class="dismiss" aria-label="Закрыть">×</button></div>
+           <div id="gear-search" hidden>
+             <label class="field"><span id="gear-question">Марка или модель</span><input id="custom-name" maxlength="64" placeholder="Марка или модель, можно по-русски" autocomplete="off"></label>
+             <div id="custom-brands" class="name-options" hidden></div>
+           </div>
+           <div id="detail">
+             <h3 id="product-name" tabindex="-1"></h3>
+             <div id="fitting-stats" class="stats-with-rider">
+               <svg class="stats-doll" viewBox="0 0 384 1024" aria-hidden="true"><use href="#starter-doll"/></svg>
+             </div>
+             <p class="gear-note" id="product-note"></p>
+             <div id="product-photo"></div>
+             <details id="sambia-reviews" hidden>
+               <summary>Манжета под рукавом? <span>Два отзыва</span></summary>
+               <div id="sambia-reviews-body"></div>
+             </details>
+           </div>
+           <div id="fitting-row"><svg id="fitting-preview" role="img" aria-label="Примерка на персонаже" width="96" height="88"><use id="fitting-model" href="#mannequin"/></svg>
+           <fieldset class="colors" id="gear-colors"><legend>Расцветка</legend><div id="color-options"></div></fieldset></div>
+           <fieldset id="model-choices"><legend>Модель</legend><div id="gear-options" class="options"></div></fieldset>
+           <label class="field" id="length-field" hidden>Манжета<select id="glove-length"><option value="">Не указана</option><option value="short">Короткая</option><option value="long">Длинная</option></select></label>
+           <div id="photos" hidden><label class="field">Фото своей вещи <small>по желанию</small><input id="upload" type="file" accept="image/*"></label>
+            <div class="file-feedback"><img id="local-photo" alt="Миниатюра вещи" width="48" height="48" hidden><span id="file-status" role="status"></span><button type="button" id="remove-photo" class="text-button" hidden>Убрать фото</button></div>
+           </div>
+           <div class="dialog-footer"><button type="submit" class="primary" id="wear">Надеть</button><button type="button" id="share-fitting" class="text-button" aria-controls="share-panel">Поделиться</button><button type="button" id="unequip" class="text-button">Снять</button></div>
+           <div id="item-notes"></div>
+          </form></dialog>
+          <details class="catalogue edit-only" id="catalogue"><summary>Примерить</summary><div id="catalogue-rack"></div></details>
+          <section id="share-panel" aria-label="Ссылка на персонажа" hidden>
+            <button type="button" class="dismiss-share edit-only" id="dismiss-share" aria-label="Закрыть ссылку">×</button>
+            <label class="field">Ссылка на этого персонажа<input id="share-url" type="url" readonly></label>
+            <div class="action-row"><button id="copy" class="primary">Скопировать ссылку</button><button id="native-share" class="secondary" hidden>Поделиться</button></div>
+            <p id="share-status" role="status"></p>
+            <div class="other-actions"><a id="open-card" class="edit-only" target="_blank" rel="noopener">Открыть карточку в новой вкладке ↗</a><button id="edit-copy" class="text-button">Изменить копию</button></div>
+          </section>
+          <details class="gear-layers" id="gear-layers" hidden>
+            <summary>Слои и аксессуары</summary>
+            <p>Пока недоступны</p>
+            <div class="layer-groups"></div>
+          </details>
+        </div>
+      </aside>
+      </div>
+ </section>
+
+ <section class="wrist-record" id="wrist-record" aria-labelledby="wrist-title">
+  <h2 id="wrist-title">Перчатки и рукав</h2>
+  <div id="wrist-saved" hidden><h3 id="wrist-models" tabindex="-1"></h3><p id="wrist-text"></p></div>
+  <p id="wrist-prompt">С какой курткой ты носишь свои перчатки? Расскажи, как они стыкуются на запястье.</p>
+  <div class="wrist-actions">
+   <button class="secondary edit-only" type="button" id="wrist-edit" aria-haspopup="dialog">Записать свой опыт</button>
+   <a id="wrist-submit" href="https://forms.yandex.ru/u/6b190ac91f1eb5044a99f464/" target="_blank" rel="noreferrer">Отправить отзыв Вадиму</a>
+  </div>
+ </section>
+ <dialog id="wrist-dialog" aria-labelledby="wrist-edit-title">
+  <form id="wrist-form">
+   <div class="dialog-heading"><h2 id="wrist-edit-title">Как стыкуются перчатки и рукав?</h2><button type="button" class="dismiss" aria-label="Закрыть">×</button></div>
+   <label class="field">Перчатки<input id="wrist-gloves" maxlength="64" placeholder="Марка или модель, можно по-русски" autocomplete="off" required></label>
+   <div id="wrist-glove-models" class="name-options" hidden></div>
+   <label class="field">Куртка<input id="wrist-jacket" maxlength="64" placeholder="Марка или модель, можно по-русски" autocomplete="off" required></label>
+   <div id="wrist-jacket-models" class="name-options" hidden></div>
+   <label class="field">Как сидит манжета?<textarea id="wrist-observation" rows="4" maxlength="480" required placeholder="Поверх рукава или под него? Застёгивается ли молния до конца?"></textarea></label>
+   <p class="wrist-hint">Заметку увидит тот, кому ты отправишь ссылку на персонажа.</p>
+   <div class="dialog-footer"><button class="primary" type="submit">Сохранить у персонажа</button><button class="text-button" id="wrist-remove" type="button" hidden>Убрать заметку</button></div>
+  </form>
+ </dialog>
+
+ <dialog id="pair-dialog" aria-labelledby="pair-title">
+  <div class="dialog-heading"><h2 id="pair-title">Примерка на запястье</h2><button type="button" class="dismiss" aria-label="Закрыть примерку">×</button></div>
+  <p class="pair-models">FIVE RFX1 <span>×</span> LS2 Apex</p>
+  <figure class="pair-figure">
+   <svg id="pair-art" viewBox="0 0 440 170" role="img" aria-labelledby="pair-art-title">
+    <title id="pair-art-title">Схема положения манжеты</title>
+    <defs>
+     <pattern id="sleeve-weave" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#353e40"/><path d="M-1 1l2-2m-1 6 5-5m-1 6 2-2" stroke="#566163" stroke-width=".8"/></pattern>
+     <pattern id="cuff-carbon" width="7" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-25)"><rect width="7" height="6" fill="#20282a"/><path d="M0 2h4m0 3h3" stroke="#566063" stroke-width="2"/></pattern>
+     <linearGradient id="glove-leather" x2=".3" y2="1"><stop stop-color="#565e60"/><stop offset=".4" stop-color="#252d31"/><stop offset="1" stop-color="#101518"/></linearGradient>
+     <g id="apex-sleeve">
+      <path d="M-20 21Q60 22 118 38L185 53 219 65Q228 89 218 110L163 119 72 131-20 146Z" fill="url(#sleeve-weave)" stroke="#101719" stroke-width="3"/>
+      <path d="M-10 42Q72 42 131 60L207 74M-4 122Q95 117 142 103" fill="none" stroke="#78827e" stroke-width="2"/>
+      <path d="m27 112 105-16 47-14 8 4-55 18-101 15z" fill="#1d2526" stroke="#929a90"/>
+      <path d="m134 99 15-2-2 4-15 2z" fill="#c4c3b5"/>
+      <path d="m196 59 20 5q13 23 3 48l-19 3q9-30-4-56z" fill="#30383a" stroke="#77817d" stroke-width="2"/>
+      <path d="m207 65q11 24 3 44" fill="none" stroke="#a29d88" stroke-dasharray="2 3"/>
+     </g>
+     <g id="rfx-glove">
+      <path d="M146 43q45 3 73 14l43 6 44-4q15-2 29 0l63 12q10 3 7 11-2 5-11 4l-37-5 49 14q10 4 6 11-3 5-11 3l-48-12 49 17q9 4 4 11-3 4-10 2l-50-16 38 16q8 4 4 10-3 5-12 1l-42-15-38-8 21 19q8 9 2 15-5 5-14-2l-33-21-45-16-37-1-43 3q-13-30-1-69Z" fill="url(#glove-leather)" stroke="#101719" stroke-linejoin="round" stroke-width="3"/>
+      <path d="M147 42q38 2 77 15l5 47-82 10q-13-33 0-72z" fill="var(--pair-panel, #d5d8cf)" stroke="#101517" stroke-width="3"/>
+      <path d="m154 55 45 8 12 20-11 12-46 6q-9-23 0-46z" fill="url(#cuff-carbon)" stroke="#7a8280" stroke-width="2"/>
+      <path d="m222 60 13 1 12 45-15 2z" fill="#171c1e" stroke="#8a9088"/>
+      <path d="m248 68 40-3 20 2-5 15-17 7-31-3z" fill="var(--pair-panel, #d5d8cf)" stroke="#141a1c" stroke-width="2"/>
+      <path d="M293 68q9-12 18-6l6 14-6 10-14-3z M314 66q8-9 15-3l6 13-5 8-12-4z M333 68q6-6 12 1l5 9-6 5-8-5z" fill="url(#cuff-carbon)" stroke="#858f8c" stroke-width="1.5"/>
+      <path d="m355 73 27 5m-28 11 32 8m-34 6 30 10m-41 4 28 11m-66-28q17 2 35 9" stroke="#939692" stroke-width="2" fill="none"/>
+      <path d="m151 48 65 14m-64 45 59-6" stroke="#898882" fill="none" stroke-dasharray="2 3"/>
+     </g>
+    </defs>
+    <g transform="rotate(-6 220 85)"><use href="#apex-sleeve"/><use href="#rfx-glove"/><use class="sleeve-on-top" href="#apex-sleeve"/></g>
+   </svg>
+   <figcaption id="pair-description" aria-live="polite"></figcaption>
+  </figure>
+  <div id="pair-stats"></div>
+  <fieldset id="pair-switch"><legend>Положение манжеты</legend>
+   <label><input type="radio" name="cuff-side" value="over">Поверх рукава</label>
+   <label><input type="radio" name="cuff-side" value="under">Под рукав</label>
+  </fieldset>
+  <p class="pair-account">У Вадима длинная манжета RFX1 размера L/10 налезла поверх рукава его LS2 Apex. <a href="/five-rfx1/">Первые две поездки</a></p>
+  <a id="pair-report" class="wrist-shortcut" target="_blank" rel="noreferrer">Рассказать, как эта пара сидит у меня</a>
+  <div class="pair-actions">
+   <button type="button" class="primary" id="pair-wear">Надеть пару</button><a class="primary" id="pair-remix" hidden>Примерить эту пару</a>
+   <button type="button" class="text-button" id="pair-custom">Указать свою куртку</button>
+  </div>
+ </dialog>
+ <dialog id="bike-dialog" aria-labelledby="bike-heading"><form id="bike-form">
+  <div class="dialog-heading"><h2 id="bike-heading">Мой мотоцикл</h2><button type="button" class="dismiss" aria-label="Закрыть">×</button></div>
+  <label class="field">Марка и модель<input id="bike-input" maxlength="72" list="bike-models" placeholder="Например, Honda CBF600SA"></label>
+  <datalist id="bike-models"><option value="Triumph Speed Triple 1050 R"><option value="Honda CBF600SA"><option value="Yamaha Ténéré 700"><option value="Kawasaki Ninja 650"></datalist>
+  <label class="field" id="type-field">Типовой силуэт<select id="bike-type"><option value="road">Дорожный</option><option value="adventure">Турэндуро</option><option value="sport">Спортивный</option></select></label>
+  <svg class="bike-preview" viewBox="156 125 540 312" role="img" aria-label="Выбранный силуэт и цвет мотоцикла"><use id="bike-fitting-art" href="#bike-art"/></svg>
+  <fieldset class="colors"><legend>Цвет мотоцикла</legend><div id="bike-colors"></div></fieldset>
+  <div class="dialog-footer"><button class="primary" type="submit">Поставить в гараж</button><button type="button" id="no-bike" class="text-button">Убрать мотоцикл</button></div>
+ </form></dialog>
+</main></body></html>
